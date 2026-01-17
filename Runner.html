@@ -87,6 +87,39 @@
       player.style.bottom = playerBottom + "px";
     }, 20);
   }
+  function createObstacle() {
+    let obstacle = document.createElement("div");
+    obstacle.classList.add("obstacle");
+    obstacle.style.left = "600px";
+
+    game.appendChild(obstacle);
+    obstacles.push(obstacle);
+
+    let obstacleInterval = setInterval(() => {
+      let obstacleLeft = parseInt(obstacle.style.left);
+
+      obstacle.style.left = obstacleLeft - 5 + "px";
+      if (
+        obstacleLeft < 90 &&
+        obstacleLeft > 50 &&
+        playerBottom < 40
+      ) {
+        alert(" Game Over!");
+        clearInterval(obstacleInterval);
+        location.reload();
+      }
+
+      
+      if (obstacleLeft < -30) {
+        clearInterval(obstacleInterval);
+        game.removeChild(obstacle);
+        obstacles.shift();
+      }
+    }, 20);
+  }
+
+  
+  setInterval(createObstacle, 2000);
 
 
   
