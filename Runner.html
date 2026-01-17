@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Runner Game (Event + Array)</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial;
+  }
+
+  #game {
+    width: 600px;
+    height: 200px;
+    border: 2px solid black;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: #f2f2f2;
+  }
+
+  #player {
+    width: 40px;
+    height: 40px;
+    background: blue;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+  }
+
+  .obstacle {
+    width: 30px;
+    height: 40px;
+    background: red;
+    position: absolute;
+    bottom: 0;
+  }
+</style>
+</head>
+
+<body>
+
+<h2> Runner Game</h2>
+<p>Press SPACE to Jump</p>
+
+<div id="game">
+  <div id="player"></div>
+</div>
+
+<script>
+  const game = document.getElementById("game");
+  const player = document.getElementById("player");
+
+  let isJumping = false;
+  let playerBottom = 0;
+
+  let obstacles = [];
+
+  document.addEventListener("keydown", jumpEvent);
+
+  function jumpEvent(e) {
+    if (e.code === "Space" && !isJumping) {
+      isJumping = true;
+      jumpUp();
+    }
+  }
+
+  function jumpUp() {
+    let upInterval = setInterval(() => {
+      if (playerBottom >= 100) {
+        clearInterval(upInterval);
+        jumpDown();
+      }
+      playerBottom += 5;
+      player.style.bottom = playerBottom + "px";
+    }, 20);
+  }
+
+  function jumpDown() {
+    let downInterval = setInterval(() => {
+      if (playerBottom <= 0) {
+        clearInterval(downInterval);
+        isJumping = false;
+      }
+      playerBottom -= 5;
+      player.style.bottom = playerBottom + "px";
+    }, 20);
+  }
+
+
+  
+</script>
+
+</body>
+</html>
